@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Example macOS LaunchDaemon for boot-time serving on 0.0.0.0:8888 (starts before GUI login).
+     Copy to /Library/LaunchDaemons/com.tensorfold.nemochonk-flash-exl3-3bpw.plist, replace YOUR_USER and
+     YOUR_API_KEY (or remove TENSORFOLD_API_KEY if unauthenticated), then:
+       sudo chown root:wheel /Library/LaunchDaemons/com.tensorfold.nemochonk-flash-exl3-3bpw.plist
+       sudo chmod 600 /Library/LaunchDaemons/com.tensorfold.nemochonk-flash-exl3-3bpw.plist
+       sudo launchctl enable system/com.tensorfold.nemochonk-flash-exl3-3bpw
+       sudo launchctl bootstrap system /Library/LaunchDaemons/com.tensorfold.nemochonk-flash-exl3-3bpw.plist
+     Requires >= 256 GB Apple Silicon unified memory (512 GB Apple M5 Ultra verified; ~160 GiB Metal residency at 1M context + 12 GiB prompt cache). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.tensorfold.nemochonk-flash-exl3-3bpw</string>
+  <key>UserName</key><string>YOUR_USER</string>
+  <key>GroupName</key><string>staff</string>
+  <key>ProcessType</key><string>Interactive</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/caffeinate</string>
+    <string>-i</string>
+    <string>-s</string>
+    <string>/Users/YOUR_USER/github/TensorFold/zig-out/native/bin/tensorfold-native</string>
+    <string>serve</string>
+    <string>/Users/YOUR_USER/models/NemoChonk.2026.Flash.422BA24B.EXL3-3bpw-Pruned</string>
+    <string>--name</string><string>NemoChonk.2026.Flash.422BA24B.EXL3-3bpw-Pruned</string>
+    <string>--alias</string><string>Mistral-5-Flash-NemoChonk-EXL3-3bpw</string>
+    <string>--host</string><string>0.0.0.0</string>
+    <string>--port</string><string>8888</string>
+    <string>--parallel</string><string>1</string>
+    <string>--context</string><string>1048576</string>
+    <string>--prompt-cache-gib</string><string>12</string>
+    <string>--max-tokens</string><string>32768</string>
+    <string>--temperature</string><string>1.0</string>
+    <string>--top-p</string><string>1.0</string>
+    <string>--min-p</string><string>0.005</string>
+    <string>--no-thinking</string>
+    <string>--vision</string>
+    <string>--keep-warm</string><string>86400</string>
+    <string>--dashboard</string>
+    <string>--no-update-check</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/Users/YOUR_USER</string>
+    <key>USER</key><string>/Users/YOUR_USER</string>
+    <key>PATH</key><string>/Users/YOUR_USER/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>TENSORFOLD_API_KEY</key><string>YOUR_API_KEY</string>
+    <key>TENSORFOLD_NO_UPDATE_CHECK</key><string>1</string>
+  </dict>
+  <key>WorkingDirectory</key><string>/Users/YOUR_USER/.cache/tensorfold-nemochonk-flash-exl3-3bpw</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/Users/YOUR_USER/.cache/tensorfold-nemochonk-flash-exl3-3bpw/launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOUR_USER/.cache/tensorfold-nemochonk-flash-exl3-3bpw/launchd.log</string>
+</dict>
+</plist>

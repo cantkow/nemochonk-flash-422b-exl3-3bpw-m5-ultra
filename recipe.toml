@@ -1,0 +1,75 @@
+# Recipe defaults for Mistral 5 Flash (NemoChonk-Flash-422B-A24B EXL3 3.0 bpw Dead-Neuron-Pruned)
+# with bit-exact Tree-MTP speculative decoding, 30-layer Pixtral vision, and native 1M context
+# on Apple M5 Ultra (TensorFold native Metal 4 NAX, 138.20 GiB weights + 32 GiB prompt cache).
+
+[model]
+repo = "BobClawblaw/NemoChonk-Flash-422B-A24B-EXL3-3bpw-Pruned"
+revision = "44e98af3e736a505373c5872e6efb1d3a52e1ec8"
+base_model = "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+base_revision = "5941d164b2d55751022d52304750b9878eafac29"
+served_name = "NemoChonk.2026.Flash.422BA24B.EXL3-3bpw-Pruned"
+alias = "Mistral-5-Flash-NemoChonk-EXL3-3bpw"
+weights_status = "Public Hugging Face checkpoint (138.20 GiB across 133 safetensors shards + index/params/tekken; -42.31 GiB vs 4bpw, -103 GiB vs upstream MXFP4)"
+format = "exl3"
+bits = 3.0
+codebook = "mcg"
+pruned_dead_neurons = 22140113
+architecture = "mistral5 hybrid (92 layers, dim=5632, hidden_dim=22528, 512 routed experts top-10, 1 shared expert, DSA topk=2048 FP8 indexer, GDP 40 heads / 3 Householder steps, 3-stream wide residuals, squared_relu clamped 16.0)"
+routed_expert_format = "exl3 3.0 bpw mcg (K2=6) with variable per-expert active_i dead-neuron pruning"
+dense_format = "exl3 3.0 bpw mcg (K2=6, dense FFN / attention projections)"
+verbatim_format = "bf16/f32 (Pixtral 30-layer ViT vision encoder, DSA indexer, routers, shared projections, embeddings, norms, LM head)"
+tokenizer = "tekken v15 (262,144 vocab)"
+mtp_format = "mtp_layers.0, depth=3, MoE + DSA topk=2048 (bundled in checkpoint)"
+vision_format = "pixtral 30-layer ViT, 14x14 patch, max 1540x1540, 2x2 patch_merge (bundled in checkpoint)"
+max_position_embeddings = 1048576
+license = "Mistral 5 Ecosystem Open-Weight License (modified MIT; commercial license required for MaaS or >1B USD/yr revenue)"
+
+[engine]
+tensorfold_repo = "https://github.com/cantkow/TensorFold.git"
+tensorfold_branch = "feat/nemochonk-flash-422b-turbo"
+tensorfold_sha = "b3d747e9ee"
+minimum_zig_version = "0.17.0"
+build_cmd = "zig build native -Doptimize=ReleaseFast"
+binary_sha256 = "3c235f5e517fbb330b666f277ba39cd67d9ba98eb42798d29e705b283a855de9"
+grammar_repo = "https://github.com/mlc-ai/xgrammar"
+grammar_tag = "v0.2.8"
+
+[hardware]
+tested_on = "1x Apple M5 Ultra (512 GB unified memory), macOS (Metal 4 NAX)"
+minimum_memory_gb = 192
+disk_gib = 138.20
+load_time_s = 43.4
+
+[local]
+host = "0.0.0.0"
+port = 8888
+
+[serve]
+context = 1048576
+prompt_cache_gib = 32
+max_tokens = 32768
+keep_warm = 86400
+parallel = 1
+thinking_default = false
+thinking_budget = true
+prompt_cache = true
+warm_turns = true
+temperature = 1.0
+top_p = 1.0
+min_p = 0.005
+drafts = true
+vision = true
+vision_urls = false
+
+[env]
+TENSORFOLD_NO_UPDATE_CHECK = "1"
+
+[links]
+dossier = "https://recipes.c21r.com/target/nemochonk-flash-422b-exl3-3bpw-pruned-m5/20261222-023114-quick/"
+demo_gallery = "https://recipes.c21r.com/target/nemochonk-flash-422b-exl3-3bpw-pruned-m5/20261222-024254-demo/"
+logic = "https://recipes.c21r.com/logic/nemochonk-flash-422b-exl3-3bpw-pruned-m5/"
+recipe_page = "https://recipes.c21r.com/recipe/nemochonk-flash-422b-exl3-3bpw-m5-ultra/"
+huggingface = "https://huggingface.co/BobClawblaw/NemoChonk-Flash-422B-A24B-EXL3-3bpw-Pruned"
+github = "https://github.com/cantkow/nemochonk-flash-422b-exl3-3bpw-m5-ultra"
+sibling_4bpw = "https://github.com/cantkow/nemochonk-flash-422b-exl3-m5-ultra"
+pr = "https://github.com/cantkow/TensorFold/pull/3"

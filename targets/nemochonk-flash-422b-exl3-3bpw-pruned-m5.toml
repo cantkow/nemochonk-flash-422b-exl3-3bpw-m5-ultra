@@ -1,0 +1,69 @@
+# Mistral 5 Flash (NemoChonk.2026.Flash.422BA24B.EXL3-3bpw-Pruned: 3.0 bpw EXL3 mcg dense + dead-neuron-pruned variable-active_i
+# routed MoE experts, 138.20 GiB vs 180.51 GiB 4bpw / 241 GiB original, verbatim BF16/F32 Pixtral vision, DSA indexer, router/down/up,
+# embeddings, LM head) served on TensorFold native Metal 4 (nemochonk family, Tekken v15 tokenizer/renderer, Tree-MTP speculative
+# decoding with bit-exact parity, Pixtral 30-layer ViT vision encoder, PNG/PDF/URL vision support, xgrammar structured output and
+# required/named tool calls, --no-thinking default, 1,048,576 native context, 1 stream, 32 GiB prompt cache) on one 512 GB Apple M5 Ultra.
+name = "nemochonk-flash-422b-exl3-3bpw-pruned-m5"
+description = "Mistral 5 Flash (NemoChonk-422B-A24B 3.0 bpw EXL3 dead-neuron-pruned 138.2 GiB, bit-exact Tree-MTP speculative decoding, Pixtral vision, xgrammar structured output, prompt caching, thinking_budget, --no-thinking default, 1M native context, 1 stream) on TensorFold native Metal 4 NAX (Apple M5 Ultra)"
+url = "http://127.0.0.1:$port"
+model = "NemoChonk.2026.Flash.422BA24B.EXL3-3bpw-Pruned"
+model_name = "Mistral 5 Flash (NemoChonk-422B-A24B EXL3 3bpw Pruned)"
+hardware = "1x Apple M5 Ultra (512 GB unified), macOS"
+engine = "TensorFold native, Metal 4 NAX (nemochonk EXL3 3bpw + dead-neuron-pruned MoE + lossless LBF11 BF16, Tree-MTP, Pixtral vision, Tekken v15)"
+source = "BobClawblaw/NemoChonk-Flash-422B-A24B-EXL3-3bpw-Pruned"
+recipe = "https://recipes.c21r.com/recipe/nemochonk-flash-422b-exl3-3bpw-m5-ultra/"
+cwd = "$harness_dir"
+context = 1048576
+
+[vars]
+harness_dir = "CHANGE-ME: this checkout"
+engine_dir = "CHANGE-ME: TensorFold worktree holding tensorfold-native"
+engine_sha = "b3d747e9ee"
+engine_repo = "https://github.com/cantkow/TensorFold.git"
+server_log = "CHANGE-ME: server log file path"
+port = "8888"
+
+[commands]
+up = "echo 'started externally' && curl -sf $url/health"
+down = "pkill -x tensorfold-native || true"
+status = "curl -sf $url/health"
+diagnose = "tail -20 $server_log"
+server_log = "grep 'done chatcmpl-' $server_log | tail -n 1"
+
+[session]
+up_retries = 1
+up_timeout = 300
+health_wait = 300
+leave_up = true
+
+[[identity]]
+name = "engine_commit"
+cmd = "git -C $engine_dir rev-parse --short HEAD"
+
+[[identity]]
+name = "binary_sha256"
+cmd = "shasum -a 256 $engine_dir/zig-out/native/bin/tensorfold-native | cut -c1-64"
+
+[[identity]]
+name = "served_model"
+cmd = "curl -sf -H \"Authorization: Bearer $$TENSORFOLD_API_KEY\" $url/v1/models"
+
+[[identity]]
+name = "chip"
+cmd = "sysctl -n machdep.cpu.brand_string hw.memsize"
+
+[[memory]]
+name = "mac"
+cmd = "memory_pressure | tail -1; sysctl -n vm.swapusage"
+
+[features]
+drafts = true
+structured = true
+sampling = true
+tools = true
+vision = true
+vision_urls = true
+capacity = false
+max_concurrency = 1
+thinking = true
+prompt_cache = true

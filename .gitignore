@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+*.pid
+local.toml
+*.local.toml
+__pycache__/
