@@ -107,6 +107,17 @@ Live headless Chrome WebGL2 render audit across 5 procedural GPU shader scenes (
 | `navier-stokes-cymatics` | **PASS** (`15,218 tok @ 79.4 tok/s`) | **PASS** (`47,512 tok @ 61.0 tok/s`) | `2/2` clean, `0px` z-fighting |
 | **Total** | **2/5 clean (4/5 rendered)** | **4/5 clean (5/5 rendered)** | **6/10 clean, 9/10 rendered** |
 
+### 3-Scene 3D Voxel Suite (`terraced-aqueduct-glasshouse`, `sunken-coral-metro`, `second-voxelity-94`)
+
+Live headless Chrome WebGL2 turntable + z-fighting audit (`--mode both`, Thinking Off + Thinking On):
+
+| Scene | Thinking Off (Direct) | Thinking On (`effort=high`) | Live Gallery |
+|---|---|---|---|
+| `terraced-aqueduct-glasshouse` | FAIL (`84.6 tok/s`, `0px` zfight, `56` coplanar) | FAIL (`72.2 tok/s`, `1` dup voxel, `2300px` zfight) | [`20261222-055216-voxel`](https://recipes.c21r.com/target/nemochonk-flash-422b-exl3-3bpw-pruned-m5/20261222-055216-voxel/) |
+| `sunken-coral-metro` | FAIL (repaired att. 2, `75.4 tok/s`, `20px` zfight) | **PASS** (`45,843 tok @ 57.5 tok/s`, `0px` zfight, `0` cop) | [`20261222-060516-voxel`](https://recipes.c21r.com/target/nemochonk-flash-422b-exl3-3bpw-pruned-m5/20261222-060516-voxel/) |
+| `second-voxelity-94` | FAIL (repaired att. 2, `132.8 tok/s`, `0px` zfight) | FAIL (repaired att. 3, `85.1 tok/s`, `0px` zfight) | [`20261222-062350-voxel`](https://recipes.c21r.com/target/nemochonk-flash-422b-exl3-3bpw-pruned-m5/20261222-062350-voxel/) |
+| **Total** | **0/3 clean (3/3 rendered)** | **1/3 clean (3/3 rendered)** | **6/6 rendered** |
+
 ## License
 
 - Recipe scripts and configuration: **MIT** ([LICENSE](LICENSE)).
